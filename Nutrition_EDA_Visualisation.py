@@ -119,6 +119,8 @@ plt.ylabel("Mean Estimate")
 plt.xticks(rotation=45)
 plt.show()
 
+#-----9.Obesity Mean Estimate by Region and Year-----#
+
 obesity_heatmap = (
     df_obesity
     .pivot_table(
@@ -141,6 +143,8 @@ plt.ylabel("Region")
 plt.show()
 
 
+#-----10.Malnutrition Mean Estimate by Region and Year-----#
+
 malnutrition_heatmap = (
     df_malnutrition
     .pivot_table(
@@ -162,6 +166,9 @@ plt.xlabel("Year")
 plt.ylabel("Region")
 plt.show()
 
+
+#-----11.Malnutrition vs Uncertainty (CI Width)-----#
+
 sns.scatterplot(
     data=df_obesity,
     x="Mean_Estimate",
@@ -174,6 +181,8 @@ plt.xlabel("Mean Estimate")
 plt.ylabel("CI Width")
 plt.show()
 
+#-----12.Count of Observations by Region & Gender-----#
+
 sns.countplot(
     data=df_malnutrition,
     x="Region",
@@ -183,19 +192,26 @@ plt.title("Count of Observations by Region & Gender")
 plt.xticks(rotation=45)
 plt.show()
 
+#-----13.Correlation Matrix of Obesity Indicators-----#
 
 corr = df_obesity[['Mean_Estimate','LowerBound','UpperBound','CI_Width']].corr()
 sns.heatmap(corr, annot=True, cmap='coolwarm')
 plt.title('Correlation Matrix of Obesity Indicators')
 plt.show()
 
+#-----14.Malnutrition Distribution by Gender-----#
+
 sns.boxplot(data=df_malnutrition, x='Gender', y='Mean_Estimate', palette='Greens')
 plt.title('Malnutrition Distribution by Gender')
 plt.show()
 
+#-----15.Obesity Distribution by Age Group-----#
+
 sns.violinplot(data=df_obesity, x='age_group', y='Mean_Estimate', palette='Reds')
 plt.title('Obesity Distribution by Age Group')
 plt.show()
+
+#-----16.Malnutrition Estimates by Age Group-----#
 
 
 sns.stripplot(
@@ -211,6 +227,7 @@ plt.ylabel('Mean Malnutrition Estimate')
 plt.xlabel('Age Group')
 plt.show()
 
+#-----17.Count of People Across Obesity Levels by Region-----#
 
 sns.countplot(
     data=df_obesity,
